@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EduRisk · Model Performance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="logo-link">
+    <div class="logo-badge">
+      <img src="edurisklogo.svg" alt="EduRisk Logo" style="width:32px;height:32px;">
+      <span class="logo-text">EduRisk</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-item">Predict</a>
+    <a href="metrics.html" class="nav-item active">Performance</a>
+    <a href="team.html" class="nav-item">Team</a>
+  </div>
+  <div class="nav-badge">
+    <span class="pulse-dot"></span>
+    Model Live
+  </div>
+</nav>
+
+<section class="page-hero reveal">
+  <div class="hero-eyebrow"><span class="tag">Evaluation</span></div>
+  <h1 class="hero-title">How good is it,<br><em>really?</em></h1>
+  <p class="hero-sub">Honest numbers. No cherry-picking. Trained on 620 student records.</p>
+</section>
+
+<!-- Model Toggle -->
+<section class="metrics-section reveal">
+  <div class="model-toggle-bar">
+    <button class="mtoggle active" onclick="switchModel('lr')" id="tab_lr">Logistic Regression</button>
+    <button class="mtoggle" onclick="switchModel('rf')" id="tab_rf">Random Forest</button>
+  </div>
+
+  <!-- LR Metrics -->
+  <div class="metrics-panel" id="panel_lr">
+    <div class="metrics-headline">Primary Model · <em>Logistic Regression</em></div>
+
+    <div class="stat-row reveal">
+      <div class="stat-card">
+        <div class="stat-num" data-target="94.4">0</div>
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-sub">% of all predictions correct</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="88.3">0</div>
+        <div class="stat-label">Precision</div>
+        <div class="stat-sub">% of at-risk calls that were right</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-num" data-target="97.9">0</div>
+        <div class="stat-label">Recall</div>
+        <div class="stat-sub">% of real at-risk caught ← key metric</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="92.9">0</div>
+        <div class="stat-label">F1-Score</div>
+        <div class="stat-sub">Harmonic mean of P &amp; R</div>
+      </div>
+    </div>
+
+    <!-- Confusion Matrix LR -->
+    <div class="cm-wrap reveal">
+      <h3 class="cm-title">Confusion Matrix</h3>
+      <p class="cm-sub">124 test samples (80/20 split, stratified)</p>
+      <div class="cm-grid">
+        <div class="cm-corner"></div>
+        <div class="cm-axis-label">Predicted Not At-Risk</div>
+        <div class="cm-axis-label">Predicted At-Risk</div>
+
+        <div class="cm-row-label">Actual Not At-Risk</div>
+        <div class="cm-cell good">
+          <div class="cm-num">71</div>
+          <div class="cm-desc">True Negative</div>
+        </div>
+        <div class="cm-cell warn">
+          <div class="cm-num">6</div>
+          <div class="cm-desc">False Positive</div>
+        </div>
+
+        <div class="cm-row-label">Actual At-Risk</div>
+        <div class="cm-cell warn2">
+          <div class="cm-num">1</div>
+          <div class="cm-desc">False Negative</div>
+        </div>
+        <div class="cm-cell great">
+          <div class="cm-num">46</div>
+          <div class="cm-desc">True Positive</div>
+        </div>
+      </div>
+      <div class="cm-note">
+        ⚠️ Only <strong>1 at-risk student missed</strong> — recall of 97.9% is exceptional for educational interventions.
+      </div>
+    </div>
+  </div>
+
+  <!-- RF Metrics -->
+  <div class="metrics-panel hidden" id="panel_rf">
+    <div class="metrics-headline">Backup Model · <em>Random Forest</em></div>
+
+    <div class="stat-row reveal">
+      <div class="stat-card">
+        <div class="stat-num" data-target="90.3">0</div>
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-sub">% of all predictions correct</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="84.1">0</div>
+        <div class="stat-label">Precision</div>
+        <div class="stat-sub">% of at-risk calls that were right</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-num" data-target="89.4">0</div>
+        <div class="stat-label">Recall</div>
+        <div class="stat-sub">% of real at-risk caught ← key metric</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" data-target="86.7">0</div>
+        <div class="stat-label">F1-Score</div>
+        <div class="stat-sub">Harmonic mean of P &amp; R</div>
+      </div>
+    </div>
+
+    <!-- Confusion Matrix RF -->
+    <div class="cm-wrap reveal">
+      <h3 class="cm-title">Confusion Matrix</h3>
+      <p class="cm-sub">124 test samples (80/20 split, stratified)</p>
+      <div class="cm-grid">
+        <div class="cm-corner"></div>
+        <div class="cm-axis-label">Predicted Not At-Risk</div>
+        <div class="cm-axis-label">Predicted At-Risk</div>
+
+        <div class="cm-row-label">Actual Not At-Risk</div>
+        <div class="cm-cell good">
+          <div class="cm-num">69</div>
+          <div class="cm-desc">True Negative</div>
+        </div>
+        <div class="cm-cell warn">
+          <div class="cm-num">8</div>
+          <div class="cm-desc">False Positive</div>
+        </div>
+
+        <div class="cm-row-label">Actual At-Risk</div>
+        <div class="cm-cell warn2">
+          <div class="cm-num">5</div>
+          <div class="cm-desc">False Negative</div>
+        </div>
+        <div class="cm-cell great">
+          <div class="cm-num">42</div>
+          <div class="cm-desc">True Positive</div>
+        </div>
+      </div>
+      <div class="cm-note">
+        Random Forest trades some recall for slightly better generalisation on unseen data distributions.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Recall Matters -->
+<section class="explain-section reveal">
+  <div class="explain-card">
+    <div class="explain-icon">🎯</div>
+    <h3>Why we optimise for <em>Recall</em></h3>
+    <p>
+      In student risk detection, a <strong>False Negative</strong> (missing an at-risk student) is far more
+      costly than a <strong>False Positive</strong> (flagging a safe student). A flagged student simply gets
+      extra support — a missed student falls further behind. Our Logistic Regression model catches
+      <strong>97.9%</strong> of at-risk students, missing just one in the test set.
+    </p>
+  </div>
+  <div class="explain-card">
+    <div class="explain-icon">📊</div>
+    <h3>Dataset snapshot</h3>
+    <p>
+      620 student records · 12 features · 38.1% labelled at-risk ·
+      80/20 stratified split · Synthetic data generated with domain-informed risk scoring
+      to mirror real Portuguese secondary school distributions (UCI Student Performance dataset schema).
+    </p>
+  </div>
+</section>
+
+<footer class="footer reveal">
+  <div class="footer-inner">
+    <div class="footer-logo">⬡ EduRisk</div>
+    <p class="footer-caption"><em>"Every student has a story — let data help us listen better."</em></p>
+    <div class="footer-links">
+      <a href="index.html">Predict</a>
+      <a href="team.html">Our Team</a>
+    </div>
+    <p class="footer-copy">Built for Hackathon 2026 · AIE Dept · Team 2</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

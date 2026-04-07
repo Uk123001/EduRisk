@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EduRisk · Early Student Risk Identifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="index.html" class="logo-link">
+    <div class="logo-badge">
+      <img src="edurisklogo.svg" alt="EduRisk Logo" style="width:32px;height:32px;">
+      <span class="logo-text">EduRisk</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-item active">Predict</a>
+    <a href="metrics.html" class="nav-item">Performance</a>
+    <a href="team.html" class="nav-item">Team</a>
+  </div>
+  <div class="nav-badge">
+    <span class="pulse-dot"></span>
+    Model Live
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero reveal">
+  <div class="hero-eyebrow">
+    <span class="tag">Hackathon 2026</span>
+    <span class="tag tag-accent">AI-Powered</span>
+  </div>
+  <h1 class="hero-title">
+    Spot the gap<br><em>before</em> it widens.
+  </h1>
+  <p class="hero-sub">
+    Enter a student's data below — our ML model predicts risk in under a second,
+    then generates personalised, actionable guidance.
+  </p>
+  <div class="scroll-hint">↓ Begin assessment</div>
+</section>
+
+<!-- FORM CARD -->
+<section class="form-section reveal">
+  <div class="form-card">
+    <div class="form-header">
+      <span class="form-number">01</span>
+      <h2>Student Profile</h2>
+    </div>
+
+    <div class="form-grid">
+
+      <!-- Row 1 -->
+      <div class="field-group">
+        <label>Attendance <span class="unit">%</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="attendance" min="0" max="100" value="75" class="slider" oninput="syncVal(this,'attendance_val')">
+          <span class="slider-val" id="attendance_val">75</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Study Time <span class="unit">hrs/day</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="study_time" min="0" max="10" step="0.5" value="3.5" class="slider" oninput="syncVal(this,'study_time_val')">
+          <span class="slider-val" id="study_time_val">3.5</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Past Scores <span class="unit">%</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="past_scores" min="0" max="100" value="65" class="slider" oninput="syncVal(this,'past_scores_val')">
+          <span class="slider-val" id="past_scores_val">65</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Assignment Completion <span class="unit">%</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="assignment_completion" min="0" max="100" value="72" class="slider" oninput="syncVal(this,'assignment_completion_val')">
+          <span class="slider-val" id="assignment_completion_val">72</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Past Failures <span class="unit">count</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="failures" min="0" max="3" step="1" value="0" class="slider" oninput="syncVal(this,'failures_val')">
+          <span class="slider-val" id="failures_val">0</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Absences <span class="unit">days</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="absences" min="0" max="40" value="5" class="slider" oninput="syncVal(this,'absences_val')">
+          <span class="slider-val" id="absences_val">5</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Class Participation <span class="unit">%</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="participation" min="0" max="100" value="60" class="slider" oninput="syncVal(this,'participation_val')">
+          <span class="slider-val" id="participation_val">60</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Sleep Hours <span class="unit">hrs/night</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="sleep_hours" min="3" max="10" step="0.5" value="6.5" class="slider" oninput="syncVal(this,'sleep_hours_val')">
+          <span class="slider-val" id="sleep_hours_val">6.5</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Motivation Score <span class="unit">%</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="motivation_score" min="0" max="100" value="60" class="slider" oninput="syncVal(this,'motivation_score_val')">
+          <span class="slider-val" id="motivation_score_val">60</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Peer Support <span class="unit">%</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="peer_support" min="0" max="100" value="65" class="slider" oninput="syncVal(this,'peer_support_val')">
+          <span class="slider-val" id="peer_support_val">65</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Resource Usage <span class="unit">%</span></label>
+        <div class="slider-wrap">
+          <input type="range" id="resource_usage" min="0" max="100" value="55" class="slider" oninput="syncVal(this,'resource_usage_val')">
+          <span class="slider-val" id="resource_usage_val">55</span>
+        </div>
+      </div>
+
+      <!-- Toggle -->
+      <div class="field-group toggle-group">
+        <label>Extracurricular Activities</label>
+        <div class="toggle-row">
+          <button class="toggle-btn active" id="ec_yes" onclick="setEC(1)">Yes</button>
+          <button class="toggle-btn" id="ec_no" onclick="setEC(0)">No</button>
+        </div>
+        <input type="hidden" id="extracurricular" value="1">
+      </div>
+
+      <!-- Model selector -->
+      <div class="field-group">
+        <label>Model</label>
+        <select id="model_type" class="select-field">
+          <option value="rf">Random Forest</option>
+          <option value="lr">Logistic Regression</option>
+        </select>
+      </div>
+
+    </div><!-- /form-grid -->
+
+    <button class="predict-btn" onclick="runPrediction()">
+      <span class="btn-label">Run Assessment</span>
+      <span class="btn-arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<!-- RESULT SECTION -->
+<section class="result-section reveal" id="result-section" style="display:none">
+  <div class="result-card" id="result-card">
+    <div class="result-header">
+      <span class="form-number">02</span>
+      <h2>Prediction Result</h2>
+    </div>
+    <div class="result-body">
+      <div class="verdict-badge" id="verdict-badge">—</div>
+      <div class="prob-bar-wrap">
+        <div class="prob-label">Risk Probability</div>
+        <div class="prob-bar"><div class="prob-fill" id="prob-fill"></div></div>
+        <div class="prob-pct" id="prob-pct">0%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI RECS SECTION -->
+<section class="recs-section reveal" id="recs-section" style="display:none">
+  <div class="recs-card">
+    <div class="recs-header">
+      <span class="form-number">03</span>
+      <h2>AI Recommendations</h2>
+      <span class="ai-badge">Powered by Claude</span>
+    </div>
+    <div class="recs-body" id="recs-body">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPTION / FOOTER -->
+<footer class="footer reveal">
+  <div class="footer-inner">
+    <div class="footer-logo">⬡ EduRisk</div>
+    <p class="footer-caption">
+      <em>"Every student has a story — let data help us listen better."</em>
+    </p>
+    <div class="footer-links">
+      <a href="metrics.html">Model Performance</a>
+      <a href="team.html">Our Team</a>
+    </div>
+    <p class="footer-copy">Built for Hackathon 2026 · AIE Dept · Team 2</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

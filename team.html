@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EduRisk · Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="logo-link">
+    <div class="logo-badge">
+      <img src="edurisklogo.svg" alt="EduRisk Logo" style="width:32px;height:32px;">
+      <span class="logo-text">EduRisk</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-item">Predict</a>
+    <a href="metrics.html" class="nav-item">Performance</a>
+    <a href="team.html" class="nav-item active">Team</a>
+  </div>
+  <div class="nav-badge">
+    <span class="pulse-dot"></span>
+    Model Live
+  </div>
+</nav>
+
+<section class="page-hero reveal">
+  <div class="hero-eyebrow">
+    <span class="tag">The Builders</span>
+  </div>
+  <h1 class="hero-title">Meet the team.</h1>
+  <p class="hero-sub">Five students, one mission — make every classroom smarter.</p>
+</section>
+
+<section class="team-section reveal">
+  <div class="team-grid">
+
+    <div class="team-card">
+      <div class="team-avatar" style="background: var(--accent-1)">
+        <img src="images/adina.jpeg" alt="Adina">
+        <span>ASV</span>
+      </div>
+      <div class="team-info">
+        <div class="team-role-badge">Lead Developer</div>
+        <h3>Adina Sree Venkat Utham Kumar</h3>
+        <div class="team-id">BL.SC.U4AIE24102</div>
+        <p class="team-contribution">
+          Architected the ML pipeline — data generation, feature engineering, model training
+          (Logistic Regression + Random Forest), hyperparameter tuning.
+          Also led backend and frontend connectivity between model.py and the web interface.
+        </p>
+        <div class="team-tags">
+          <span>Model Designing</span><span>Training</span><span>Feature Engineering</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar" style="background: var(--accent-2)">
+        <img src="images/avyuktha.jpeg" alt="Avyuktha">
+        <span>AY</span>
+      </div>
+      <div class="team-info">
+        <div class="team-role-badge">Dataset curator and Feature extractor</div>
+        <h3>Avyuktha Y</h3>
+        <div class="team-id">BL.SC.U4AIE24107</div>
+        <p class="team-contribution">
+          Researched,curated and extracted key features from student datasets, aligned 
+          then with project requirements. Developed pipelines from UI to ML model
+        </p>
+        <div class="team-tags">
+          <span>Dataset Curation </span><span>Feature Extraction</span><span>Pipelines</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar" style="background: var(--accent-3)">
+        <img src="images/saishree.jpeg" alt="Saishree">
+        <span>SS</span>
+      </div>
+      <div class="team-info">
+        <div class="team-role-badge">API Integration Specialist</div>
+        <h3>Saishree Sreekanth</h3>
+        <div class="team-id">BL.SC.U4AIE24140</div>
+        <p class="team-contribution">
+          Implemented recommedation system API's enabling personalised feedback and 
+          context aware student interventions. Engineered prompt logic and response streaming
+          for adaptive student specific improvement suggestions. 
+        </p>
+        <div class="team-tags">
+          <span>LLM Integration</span><span>Prompt Engineering</span><span>API</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar" style="background: var(--accent-4)">
+        <img src="images/sahasraa.jpeg" alt="sahasraa">
+        <span>BS</span>
+      </div>
+      <div class="team-info">
+        <div class="team-role-badge">Performance Analyst and Data Validator</div>
+        <h3>B. Sahasraa</h3>
+        <div class="team-id">BL.SC.U4AIE24009</div>
+        <p class="team-contribution">
+          Evaluated model performance using precision/recall metrics and validated dataset
+          distributions for reliability. Conducted statistical checks to guarantee fairness and
+          accuracy in risk prediction outcomes.
+        </p>
+        <div class="team-tags">
+          <span>Data Analysis</span><span>Statistics</span><span>Performance metrics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar" style="background: var(--accent-5)">
+        <img src="images/rishitha.jpeg" alt="Rishitha">
+        <span>KR</span>
+      </div>
+      <div class="team-info">
+        <div class="team-role-badge">UI/UX Designer and documentation lead</div>
+        <h3>Kampalli Rishitha</h3>
+        <div class="team-id">BL.SC.U4AIE24020</div>
+        <p class="team-contribution">
+          Designed the user interface for practical classroom usecases and authored 
+          technical documentation for submission.Created visual dashboards and flowcharts 
+          to clearly communicate evaluation metrics and project workflow.
+        </p>
+        <div class="team-tags">
+          <span>UI/UX Design</span><span>Accessibility</span><span>Documentation</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer reveal">
+  <div class="footer-inner">
+    <div class="footer-logo">⬡ EduRisk</div>
+    <p class="footer-caption"><em>"Every student has a story — let data help us listen better."</em></p>
+    <div class="footer-links">
+      <a href="metrics.html">Model Performance</a>
+      <a href="index.html">Predict</a>
+    </div>
+    <p class="footer-copy">Built for Hackathon 2026 · AIE Dept · Team 2</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

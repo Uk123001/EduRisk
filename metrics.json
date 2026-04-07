@@ -1,0 +1,36 @@
+{
+  "logistic_regression": {
+    "model": "Logistic Regression",
+    "accuracy": 94.35,
+    "precision": 88.46,
+    "recall": 97.87,
+    "f1": 92.93,
+    "confusion_matrix": [
+      [
+        71,
+        6
+      ],
+      [
+        1,
+        46
+      ]
+    ]
+  },
+  "random_forest": {
+    "model": "Random Forest",
+    "accuracy": 89.52,
+    "precision": 84.0,
+    "recall": 89.36,
+    "f1": 86.6,
+    "confusion_matrix": [
+      [
+        69,
+        8
+      ],
+      [
+        5,
+        42
+      ]
+    ]
+  }
+}
